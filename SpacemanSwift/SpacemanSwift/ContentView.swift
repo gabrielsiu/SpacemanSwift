@@ -38,7 +38,7 @@ struct ContentView: View {
                     }
                     ToolbarItem(placement: .topBarTrailing) {
                         NavigationLink {
-                            SettingsView(notifications: notifications)
+                            SettingsView(notifications: notifications, cache: model.cache)
                         } label: {
                             Label("Settings", systemImage: "gearshape")
                         }
@@ -77,21 +77,14 @@ struct ContentView: View {
             } actions: {
                 Button("Try Again") { Task { await model.load() } }
             }
-        case .loaded(let url):
+        case .loaded(let image):
             ZoomableView(scale: $zoom, swipeOffset: $swipeOffset,
                          canSwipe: canSwipe, onSwipe: handleSwipe) {
-                AsyncImage(url: url, transaction: Transaction(animation: .easeIn)) { phase in
-                    switch phase {
-                    case .success(let image):
-                        image.resizable().scaledToFit()
-                    case .failure:
-                        ContentUnavailableView("Image Failed to Load", systemImage: "photo")
-                    default:
-                        ProgressView()
-                    }
-                }
+                Image(decorative: image, scale: 1)
+                    .resizable()
+                    .scaledToFit()
             }
-            .id(url) // reset zoom for each new strip
+            .id(model.date) // reset zoom for each new strip
             .onAppear {
                 // After a committed swipe the new strip starts off-screen; slide it in.
                 if swipeOffset != 0 { withAnimation(.snappy) { swipeOffset = 0 } }

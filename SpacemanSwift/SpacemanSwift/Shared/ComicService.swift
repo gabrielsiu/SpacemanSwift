@@ -34,7 +34,7 @@ struct ComicService {
     /// Browser-like session: persistent cookie jar (so any clearance/session cookies GoComics
     /// sets are replayed), HTTP/2 + system TLS (Safari-like fingerprint), no custom proxying.
     /// Pass `waitsForConnectivity: false` where a request must fail fast (e.g. in a widget).
-    static func makeSession(waitsForConnectivity: Bool = true) -> URLSession {
+    nonisolated static func makeSession(waitsForConnectivity: Bool = true) -> URLSession {
         let config = URLSessionConfiguration.default
         config.httpCookieStorage = .shared
         config.httpCookieAcceptPolicy = .always

@@ -29,6 +29,9 @@ struct StripProvider: TimelineProvider {
     /// How soon to retry after a failed fetch.
     private static let retryInterval: TimeInterval = 15 * 60
 
+    /// Widgets have a small memory budget and Sunday strips are huge, so decode downscaled.
+    private static let maxPixelSize = 1600
+
     private let cache = StripCache()
 
     func placeholder(in context: Context) -> StripEntry {
@@ -37,7 +40,7 @@ struct StripProvider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (StripEntry) -> Void) {
         let today = Calendar.current.startOfDay(for: .now)
-        let content = cache.cachedImage(for: today).map(StripEntry.Content.strip) ?? .notFetched
+        let content = cache.cachedImage(for: today, maxPixelSize: Self.maxPixelSize).map(StripEntry.Content.strip) ?? .notFetched
         completion(StripEntry(date: .now, content: content))
     }
 
@@ -51,7 +54,7 @@ struct StripProvider: TimelineProvider {
             // today's strip has been fetched it is shown for the rest of the day no matter
             // what the network does.
             do {
-                let image = try await cache.image(for: today)
+                let image = try await cache.image(for: today, maxPixelSize: Self.maxPixelSize)
                 completion(Timeline(
                     entries: [
                         StripEntry(date: now, content: .strip(image)),

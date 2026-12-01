@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import Observation
 
@@ -5,14 +6,14 @@ import Observation
 final class ComicViewModel {
     enum State {
         case loading
-        case loaded(URL)
+        case loaded(CGImage)
         case failed(String)
     }
 
     private(set) var state: State = .loading
     var date: Date = Calendar.current.startOfDay(for: .now)
 
-    private let service = ComicService()
+    let cache = StripCache(service: ComicService())
 
     var today: Date { Calendar.current.startOfDay(for: .now) }
     var earliest: Date { ComicService.firstStripDate }
@@ -23,8 +24,8 @@ final class ComicViewModel {
     func load() async {
         state = .loading
         do {
-            let url = try await service.imageURL(for: date)
-            state = .loaded(url)
+            let image = try await cache.image(for: date)
+            state = .loaded(image)
         } catch is CancellationError {
             // A newer load replaced this one; leave state to it.
         } catch {
