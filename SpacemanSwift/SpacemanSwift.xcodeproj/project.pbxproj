@@ -6,6 +6,10 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		DA7AB80D309E61BA00B107CF /* SpacemanSwiftWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DA7AB801309E61BA00B107CF /* SpacemanSwiftWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		DA7AB6E9309E61BA00B107CF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +25,34 @@
 			remoteGlobalIDString = DA7AB6DA309E61BA00B107CF;
 			remoteInfo = SpacemanSwift;
 		};
+		DA7AB80A309E61BA00B107CF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DA7AB6D3309E61BA00B107CF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA7AB800309E61BA00B107CF;
+			remoteInfo = SpacemanSwiftWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DA7AB80C309E61BA00B107CF /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DA7AB80D309E61BA00B107CF /* SpacemanSwiftWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		DA7AB6DB309E61BA00B107CF /* SpacemanSwift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpacemanSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DA7AB6E8309E61BA00B107CF /* SpacemanSwiftTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpacemanSwiftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DA7AB6F2309E61BA00B107CF /* SpacemanSwiftUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpacemanSwiftUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA7AB801309E61BA00B107CF /* SpacemanSwiftWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpacemanSwiftWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -38,6 +64,16 @@
 		DA7AB6EB309E61BA00B107CF /* SpacemanSwiftTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = SpacemanSwiftTests;
+			sourceTree = "<group>";
+		};
+		DA7AB802309E61BA00B107CF /* SpacemanSwiftWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SpacemanSwiftWidget;
+			sourceTree = "<group>";
+		};
+		DA7AB803309E61BA00B107CF /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SpacemanSwift/Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -58,6 +94,11 @@
 			files = (
 			);
 		};
+		DA7AB805309E61BA00B107CF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -66,6 +107,8 @@
 			children = (
 				DA7AB6DD309E61BA00B107CF /* SpacemanSwift */,
 				DA7AB6EB309E61BA00B107CF /* SpacemanSwiftTests */,
+				DA7AB802309E61BA00B107CF /* SpacemanSwiftWidget */,
+				DA7AB803309E61BA00B107CF /* Shared */,
 				DA7AB6DC309E61BA00B107CF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -74,6 +117,7 @@
 			isa = PBXGroup;
 			children = (
 				DA7AB6DB309E61BA00B107CF /* SpacemanSwift.app */,
+				DA7AB801309E61BA00B107CF /* SpacemanSwiftWidget.appex */,
 				DA7AB6E8309E61BA00B107CF /* SpacemanSwiftTests.xctest */,
 				DA7AB6F2309E61BA00B107CF /* SpacemanSwiftUITests.xctest */,
 			);
@@ -90,8 +134,12 @@
 				DA7AB6D7309E61BA00B107CF /* Sources */,
 				DA7AB6D8309E61BA00B107CF /* Frameworks */,
 				DA7AB6D9309E61BA00B107CF /* Resources */,
+				DA7AB80C309E61BA00B107CF /* Embed Foundation Extensions */,
 			);
 			buildRules = (
+			);
+			dependencies = (
+				DA7AB80B309E61BA00B107CF /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				DA7AB6DD309E61BA00B107CF /* SpacemanSwift */,
@@ -140,6 +188,27 @@
 			productReference = DA7AB6F2309E61BA00B107CF /* SpacemanSwiftUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		DA7AB800309E61BA00B107CF /* SpacemanSwiftWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA7AB807309E61BA00B107CF /* Build configuration list for PBXNativeTarget "SpacemanSwiftWidget" */;
+			buildPhases = (
+				DA7AB804309E61BA00B107CF /* Sources */,
+				DA7AB805309E61BA00B107CF /* Frameworks */,
+				DA7AB806309E61BA00B107CF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DA7AB802309E61BA00B107CF /* SpacemanSwiftWidget */,
+				DA7AB803309E61BA00B107CF /* Shared */,
+			);
+			name = SpacemanSwiftWidget;
+			productName = SpacemanSwiftWidget;
+			productReference = DA7AB801309E61BA00B107CF /* SpacemanSwiftWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -150,6 +219,9 @@
 				LastSwiftUpdateCheck = 2710;
 				LastUpgradeCheck = 2710;
 				TargetAttributes = {
+					DA7AB800309E61BA00B107CF = {
+						CreatedOnToolsVersion = 27.1;
+					};
 					DA7AB6DA309E61BA00B107CF = {
 						CreatedOnToolsVersion = 27.1;
 					};
@@ -178,6 +250,7 @@
 			projectRoot = "";
 			targets = (
 				DA7AB6DA309E61BA00B107CF /* SpacemanSwift */,
+				DA7AB800309E61BA00B107CF /* SpacemanSwiftWidget */,
 				DA7AB6E7309E61BA00B107CF /* SpacemanSwiftTests */,
 				DA7AB6F1309E61BA00B107CF /* SpacemanSwiftUITests */,
 			);
@@ -200,6 +273,11 @@
 			files = (
 			);
 		};
+		DA7AB806309E61BA00B107CF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -218,6 +296,11 @@
 			files = (
 			);
 		};
+		DA7AB804309E61BA00B107CF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -230,6 +313,11 @@
 			isa = PBXTargetDependency;
 			target = DA7AB6DA309E61BA00B107CF /* SpacemanSwift */;
 			targetProxy = DA7AB6F3309E61BA00B107CF /* PBXContainerItemProxy */;
+		};
+		DA7AB80B309E61BA00B107CF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA7AB800309E61BA00B107CF /* SpacemanSwiftWidget */;
+			targetProxy = DA7AB80A309E61BA00B107CF /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -540,6 +628,90 @@
 			};
 			name = Release;
 		};
+		DA7AB808309E61BA00B107CF /* Debug configuration for PBXNativeTarget "SpacemanSwiftWidget" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = H5HY9QQ8RU;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "SpacemanSwiftWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Today's Strip";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = gabrielsiu.SpacemanSwift.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		DA7AB809309E61BA00B107CF /* Release configuration for PBXNativeTarget "SpacemanSwiftWidget" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = H5HY9QQ8RU;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "SpacemanSwiftWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Today's Strip";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = gabrielsiu.SpacemanSwift.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -572,6 +744,14 @@
 			buildConfigurations = (
 				DA7AB701309E61BA00B107CF /* Debug configuration for PBXNativeTarget "SpacemanSwiftUITests" */,
 				DA7AB702309E61BA00B107CF /* Release configuration for PBXNativeTarget "SpacemanSwiftUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		DA7AB807309E61BA00B107CF /* Build configuration list for PBXNativeTarget "SpacemanSwiftWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA7AB808309E61BA00B107CF /* Debug configuration for PBXNativeTarget "SpacemanSwiftWidget" */,
+				DA7AB809309E61BA00B107CF /* Release configuration for PBXNativeTarget "SpacemanSwiftWidget" */,
 			);
 			defaultConfigurationName = Release;
 		};
