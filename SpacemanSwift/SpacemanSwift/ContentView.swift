@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var model = ComicViewModel()
+    @State private var notifications = NotificationSettings()
     @State private var showingDatePicker = false
     @State private var zoom: CGFloat = 1
     @State private var swipeOffset: CGFloat = 0
@@ -36,9 +37,10 @@ struct ContentView: View {
                         Button("Pick Date", systemImage: "calendar") { showingDatePicker = true }
                     }
                     ToolbarItem(placement: .topBarTrailing) {
-                        Menu("Settings", systemImage: "gearshape") {
-                            // Intentionally empty for now.
-                            Button("No settings yet") {}.disabled(true)
+                        NavigationLink {
+                            SettingsView(notifications: notifications)
+                        } label: {
+                            Label("Settings", systemImage: "gearshape")
                         }
                     }
                     ToolbarItemGroup(placement: .bottomBar) {
