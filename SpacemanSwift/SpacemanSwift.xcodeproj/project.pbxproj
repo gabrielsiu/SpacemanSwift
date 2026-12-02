@@ -37,14 +37,12 @@
 /* Begin PBXCopyFilesBuildPhase section */
 		DA7AB80C309E61BA00B107CF /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
 			dstPath = "";
-			dstSubfolderSpec = 13;
+			dstSubfolder = PlugIns;
 			files = (
 				DA7AB80D309E61BA00B107CF /* SpacemanSwiftWidget.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -71,7 +69,7 @@
 			path = SpacemanSwiftWidget;
 			sourceTree = "<group>";
 		};
-		DA7AB803309E61BA00B107CF /* Shared */ = {
+		DA7AB803309E61BA00B107CF /* SpacemanSwift/Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = SpacemanSwift/Shared;
 			sourceTree = "<group>";
@@ -108,7 +106,7 @@
 				DA7AB6DD309E61BA00B107CF /* SpacemanSwift */,
 				DA7AB6EB309E61BA00B107CF /* SpacemanSwiftTests */,
 				DA7AB802309E61BA00B107CF /* SpacemanSwiftWidget */,
-				DA7AB803309E61BA00B107CF /* Shared */,
+				DA7AB803309E61BA00B107CF /* SpacemanSwift/Shared */,
 				DA7AB6DC309E61BA00B107CF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -198,11 +196,9 @@
 			);
 			buildRules = (
 			);
-			dependencies = (
-			);
 			fileSystemSynchronizedGroups = (
 				DA7AB802309E61BA00B107CF /* SpacemanSwiftWidget */,
-				DA7AB803309E61BA00B107CF /* Shared */,
+				DA7AB803309E61BA00B107CF /* SpacemanSwift/Shared */,
 			);
 			name = SpacemanSwiftWidget;
 			productName = SpacemanSwiftWidget;
@@ -219,9 +215,6 @@
 				LastSwiftUpdateCheck = 2710;
 				LastUpgradeCheck = 2710;
 				TargetAttributes = {
-					DA7AB800309E61BA00B107CF = {
-						CreatedOnToolsVersion = 27.1;
-					};
 					DA7AB6DA309E61BA00B107CF = {
 						CreatedOnToolsVersion = 27.1;
 					};
@@ -232,6 +225,9 @@
 					DA7AB6F1309E61BA00B107CF = {
 						CreatedOnToolsVersion = 27.1;
 						TestTargetID = DA7AB6DA309E61BA00B107CF;
+					};
+					DA7AB800309E61BA00B107CF = {
+						CreatedOnToolsVersion = 27.1;
 					};
 				};
 			};

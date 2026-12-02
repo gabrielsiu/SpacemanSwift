@@ -3,7 +3,12 @@ import SwiftUI
 struct ContentView: View {
     @State private var model = ComicViewModel()
     @State private var notifications = NotificationSettings()
+    @State private var favourites = FavouritesStore()
+    @State private var savingFavourite = false
+    @State private var showingFavourites = false
+    @State private var showingSettings = false
     @State private var showingDatePicker = false
+    @Environment(\.scenePhase) private var scenePhase
     @State private var zoom: CGFloat = 1
     @State private var swipeOffset: CGFloat = 0
 
@@ -32,15 +37,20 @@ struct ContentView: View {
                         .transition(.opacity.combined(with: .scale(scale: 0.9)))
                     }
                 }
+                .navigationDestination(isPresented: $showingFavourites) {
+                    FavouritesView(favourites: favourites)
+                }
+                .navigationDestination(isPresented: $showingSettings) {
+                    SettingsView(notifications: notifications, cache: model.cache)
+                }
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Pick Date", systemImage: "calendar") { showingDatePicker = true }
                     }
                     ToolbarItem(placement: .topBarTrailing) {
-                        NavigationLink {
-                            SettingsView(notifications: notifications, cache: model.cache)
-                        } label: {
-                            Label("Settings", systemImage: "gearshape")
+                        Menu("More", systemImage: "ellipsis") {
+                            Button("Favourites", systemImage: "star") { showingFavourites = true }
+                            Button("Settings", systemImage: "gearshape") { showingSettings = true }
                         }
                     }
                     ToolbarItemGroup(placement: .bottomBar) {
@@ -49,6 +59,12 @@ struct ContentView: View {
                         Spacer()
                         Button("Today") { model.goToToday() }
                             .disabled(model.isToday)
+                        let isFavourite = favourites.isFavourite(model.date)
+                        Button(isFavourite ? "Remove Favourite" : "Add Favourite",
+                               systemImage: isFavourite ? "star.fill" : "star") {
+                            toggleFavourite()
+                        }
+                        .disabled(savingFavourite || (!isFavourite && !isLoaded))
                         Spacer()
                         Button("Next Day", systemImage: "chevron.right") { model.step(by: 1) }
                             .disabled(!model.canGoForward)
@@ -59,8 +75,38 @@ struct ContentView: View {
             zoom = 1
             await model.load()
         }
+        .onChange(of: scenePhase) { _, phase in
+            // Re-check when returning to the app while today's strip was still missing.
+            if phase == .active, case .notPublished = model.state { Task { await model.load() } }
+        }
         .sheet(isPresented: $showingDatePicker) {
             DatePickerSheet(model: model)
+        }
+        .alert("Couldn't Save Favourite", isPresented: Binding(
+            get: { favourites.failure != nil },
+            set: { if !$0 { favourites.dismissFailure() } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(favourites.failure ?? "")
+        }
+    }
+
+    private var isLoaded: Bool {
+        if case .loaded = model.state { true } else { false }
+    }
+
+    private func toggleFavourite() {
+        let day = model.date
+        if favourites.isFavourite(day) {
+            favourites.remove(day)
+            return
+        }
+        savingFavourite = true
+        Task {
+            // Saves the original-resolution bytes (from the strip cache when present).
+            await favourites.add(day, from: model.cache)
+            savingFavourite = false
         }
     }
 
@@ -69,6 +115,15 @@ struct ContentView: View {
         switch model.state {
         case .loading:
             ProgressView()
+        case .notPublished:
+            ContentUnavailableView {
+                Label("Not Published Yet", systemImage: "clock")
+            } description: {
+                Text("Today's strip isn't available yet. Check back later, or read yesterday's in the meantime.")
+            } actions: {
+                Button("Check Again") { Task { await model.load() } }
+                Button("Yesterday's Strip") { model.step(by: -1) }
+            }
         case .failed(let message):
             ContentUnavailableView {
                 Label("Couldn't Load Strip", systemImage: "exclamationmark.triangle")

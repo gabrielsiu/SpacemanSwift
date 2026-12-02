@@ -14,6 +14,8 @@ struct StripEntry: TimelineEntry {
     enum Content {
         /// Today's strip hasn't been fetched yet (first load, or a new day just began).
         case notFetched
+        /// GoComics hasn't published today's strip yet.
+        case notPublished
         case strip(CGImage)
         /// Today's strip has never been fetched and the latest attempt failed.
         case failed(String)
@@ -28,6 +30,8 @@ struct StripEntry: TimelineEntry {
 struct StripProvider: TimelineProvider {
     /// How soon to retry after a failed fetch.
     private static let retryInterval: TimeInterval = 15 * 60
+    /// How soon to re-check while today's strip isn't published yet (it can appear any time).
+    private static let unpublishedRetryInterval: TimeInterval = 5 * 60
 
     /// Widgets have a small memory budget and Sunday strips are huge, so decode downscaled.
     private static let maxPixelSize = 1600
@@ -62,6 +66,13 @@ struct StripProvider: TimelineProvider {
                         StripEntry(date: midnight, content: .notFetched),
                     ],
                     policy: .after(midnight)))
+            } catch ComicError.notPublishedYet {
+                completion(Timeline(
+                    entries: [
+                        StripEntry(date: now, content: .notPublished),
+                        StripEntry(date: midnight, content: .notFetched),
+                    ],
+                    policy: .after(min(now.addingTimeInterval(Self.unpublishedRetryInterval), midnight))))
             } catch {
                 completion(Timeline(
                     entries: [
@@ -104,6 +115,9 @@ struct StripWidgetView: View {
         case .notFetched:
             message(symbol: "arrow.down.circle", title: "Today's Calvin and Hobbes Strip",
                     detail: "Fetching today's strip, it will appear here shortly.")
+        case .notPublished:
+            message(symbol: "clock", title: "Not Published Yet",
+                    detail: "Today's strip isn't out yet. It will appear here once it's published.")
         case .failed(let reason):
             message(symbol: "wifi.exclamationmark", title: "Couldn't load today's strip",
                     detail: reason + " Will retry soon.")
@@ -150,5 +164,6 @@ struct TodaysStripWidget: Widget {
     TodaysStripWidget()
 } timeline: {
     StripEntry(date: .now, content: .notFetched)
+    StripEntry(date: .now, content: .notPublished)
     StripEntry(date: .now, content: .failed("The Internet connection appears to be offline."))
 }

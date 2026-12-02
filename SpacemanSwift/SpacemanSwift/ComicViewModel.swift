@@ -7,6 +7,8 @@ final class ComicViewModel {
     enum State {
         case loading
         case loaded(CGImage)
+        /// Today's strip isn't on GoComics yet; it may appear at any point during the day.
+        case notPublished
         case failed(String)
     }
 
@@ -28,6 +30,8 @@ final class ComicViewModel {
             state = .loaded(image)
         } catch is CancellationError {
             // A newer load replaced this one; leave state to it.
+        } catch ComicError.notPublishedYet {
+            state = .notPublished
         } catch {
             state = .failed(error.localizedDescription)
         }

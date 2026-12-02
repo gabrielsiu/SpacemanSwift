@@ -2,6 +2,7 @@ import Foundation
 
 enum ComicError: LocalizedError {
     case noStrip          // page doesn't exist for that date (404)
+    case notPublishedYet  // GoComics redirected to an earlier day: today's strip isn't up yet
     case blocked(Int)     // server refused the request (e.g. 403 bot protection)
     case server(Int)
     case parseFailed
@@ -13,6 +14,7 @@ enum ComicError: LocalizedError {
         case .coolingDown(let seconds):
             "GoComics is limiting requests. Try again in \(Int(seconds.rounded(.up)))s."
         case .noStrip: "There's no strip for this day."
+        case .notPublishedYet: "Today's strip hasn't been published yet."
         case .blocked(let code): "GoComics refused the request (HTTP \(code))."
         case .server(let code): "GoComics returned an error (HTTP \(code))."
         case .parseFailed: "Couldn't find the comic image on the page."
@@ -107,6 +109,14 @@ struct ComicService {
                 throw ComicError.blocked(http.statusCode)
             default: throw ComicError.server(http.statusCode)
             }
+        }
+
+        // GoComics redirects a not-yet-published date to the latest published one. URLSession
+        // follows that silently, so compare the final URL with what we asked for; otherwise
+        // the previous day's strip would be returned (and cached) as this day's.
+        if let finalURL = response.url, finalURL.path != pageURL.path {
+            if date >= Calendar.current.startOfDay(for: .now) { throw ComicError.notPublishedYet }
+            throw ComicError.noStrip
         }
 
         let html = String(decoding: data, as: UTF8.self)

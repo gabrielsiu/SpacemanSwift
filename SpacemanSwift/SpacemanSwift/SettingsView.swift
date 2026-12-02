@@ -57,7 +57,7 @@ struct SettingsView: View {
                 }
             }
         } message: {
-            Text("Strips will be downloaded again when you view them. Today's strip is kept.")
+            Text("Strips will be downloaded again when you view them. Today's strip and your favourites are kept.")
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)

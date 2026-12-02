@@ -22,7 +22,7 @@ nonisolated struct StripCache {
         directory.appending(path: "strip-\(Self.dayString(day)).img")
     }
 
-    private static func dayString(_ day: Date) -> String {
+    static func dayString(_ day: Date) -> String {
         let f = DateFormatter()
         f.calendar = .gregorian
         f.locale = Locale(identifier: "en_US_POSIX")
@@ -59,7 +59,16 @@ nonisolated struct StripCache {
         return image
     }
 
-    private static func decode(_ source: CGImageSource, maxPixelSize: Int?) -> CGImage? {
+    /// The original, full-resolution bytes for `day`, downloading (and caching) them first if needed.
+    @concurrent
+    func originalData(for day: Date) async throws -> Data {
+        if let data = try? Data(contentsOf: fileURL(for: day)) { return data }
+        _ = try await image(for: day)
+        guard let data = try? Data(contentsOf: fileURL(for: day)) else { throw ComicError.parseFailed }
+        return data
+    }
+
+    static func decode(_ source: CGImageSource, maxPixelSize: Int?) -> CGImage? {
         guard let maxPixelSize else { return CGImageSourceCreateImageAtIndex(source, 0, nil) }
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
