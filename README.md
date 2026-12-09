@@ -10,9 +10,13 @@
 
 <br>
 
-<div align="center">
-  <img src="docs/screenshots/main.png" alt="SpacemanSwift main screen" width="300">
-</div>
+<table align="center">
+  <tr>
+    <td width="33%"><img src="docs/screenshots/notification.png" alt="Daily notification" width="100%"></td>
+    <td width="33%"><img src="docs/screenshots/main.png" alt="SpacemanSwift main screen" width="100%"></td>
+    <td width="33%"><img src="docs/screenshots/widget.png" alt="Today's Strip widget" width="100%"></td>
+  </tr>
+</table>
 
 ## Features
 
