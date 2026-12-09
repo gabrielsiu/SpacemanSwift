@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ContentView: View {
+struct ComicView: View {
     @State private var model = ComicViewModel()
     @State private var notifications = NotificationSettings()
     @State private var favourites = FavouritesStore()

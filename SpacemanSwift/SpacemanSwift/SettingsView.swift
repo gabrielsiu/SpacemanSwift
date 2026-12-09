@@ -45,8 +45,6 @@ struct SettingsView: View {
                     .disabled(cacheSize == nil)
             } header: {
                 Text("Cache")
-            } footer: {
-                Text("Strips you've read are saved on this device so they load instantly. Today's strip is always kept for the widget.")
             }
         }
         .confirmationDialog("Clear cached strips?", isPresented: $confirmingClear, titleVisibility: .visible) {
