@@ -111,23 +111,36 @@ struct ComicService {
             }
         }
 
-        // GoComics redirects a not-yet-published date to the latest published one. URLSession
-        // follows that silently, so compare the final URL with what we asked for; otherwise
-        // the previous day's strip would be returned (and cached) as this day's.
-        if let finalURL = response.url, finalURL.path != pageURL.path {
+        let html = String(decoding: data, as: UTF8.self)
+
+        // GoComics redirects a not-yet-published date to the latest published one, and the
+        // previous day's strip must not be returned (and cached) as this day's. The redirect
+        // may be a real HTTP one, or a 200 that redirects in the browser, which URLSession
+        // can't see; in that case the page's `og:url` still names the day it actually shows.
+        let servedURLs = [response.url, Self.parsePageURL(fromHTML: html)].compactMap { $0 }
+        if servedURLs.contains(where: { $0.path != pageURL.path }) {
             if date >= Calendar.current.startOfDay(for: .now) { throw ComicError.notPublishedYet }
             throw ComicError.noStrip
         }
 
-        let html = String(decoding: data, as: UTF8.self)
         guard let url = Self.parseImageURL(fromHTML: html) else { throw ComicError.parseFailed }
         await gate.recordSuccess(page: pageURL, image: url)
         return url
     }
 
-    /// Looks for `og:image` (then `twitter:image`) meta tags, in either attribute order.
+    /// Looks for `og:image`, then `twitter:image`.
     nonisolated static func parseImageURL(fromHTML html: String) -> URL? {
-        for key in ["og:image", "twitter:image"] {
+        parseMetaURL(fromHTML: html, keys: ["og:image", "twitter:image"])
+    }
+
+    /// The address the page says it is (`og:url`).
+    nonisolated static func parsePageURL(fromHTML html: String) -> URL? {
+        parseMetaURL(fromHTML: html, keys: ["og:url"])
+    }
+
+    /// The first of these meta tags that holds a web URL, in either attribute order.
+    private nonisolated static func parseMetaURL(fromHTML html: String, keys: [String]) -> URL? {
+        for key in keys {
             let escaped = NSRegularExpression.escapedPattern(for: key)
             let patterns = [
                 #"<meta[^>]+(?:property|name)\s*=\s*["']\#(escaped)["'][^>]*content\s*=\s*["']([^"']+)["']"#,

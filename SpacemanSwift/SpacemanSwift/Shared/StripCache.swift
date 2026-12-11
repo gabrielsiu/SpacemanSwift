@@ -13,7 +13,9 @@ nonisolated struct StripCache {
 
     private var directory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let dir = base.appending(path: "Strips", directoryHint: .isDirectory)
+        // The unversioned folder may hold a previous day's strip saved under a newer date.
+        try? FileManager.default.removeItem(at: base.appending(path: "Strips", directoryHint: .isDirectory))
+        let dir = base.appending(path: "Strips-v2", directoryHint: .isDirectory)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }

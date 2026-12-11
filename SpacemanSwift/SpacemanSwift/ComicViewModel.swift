@@ -15,6 +15,9 @@ final class ComicViewModel {
     private(set) var state: State = .loading
     var date: Date = Calendar.current.startOfDay(for: .now)
 
+    /// What "today" was when last checked, to notice the day changing while suspended.
+    private var lastKnownToday: Date = Calendar.current.startOfDay(for: .now)
+
     let cache = StripCache(service: ComicService())
 
     var today: Date { Calendar.current.startOfDay(for: .now) }
@@ -48,4 +51,15 @@ final class ComicViewModel {
     }
 
     func goToToday() { select(today) }
+
+    /// If the day has changed and the reader was on "today", moves them to the new day.
+    /// Returns whether the shown date changed.
+    @discardableResult
+    func advanceIfNewDay() -> Bool {
+        let previous = lastKnownToday
+        lastKnownToday = today
+        guard previous != today, date == previous else { return false }
+        date = today
+        return true
+    }
 }

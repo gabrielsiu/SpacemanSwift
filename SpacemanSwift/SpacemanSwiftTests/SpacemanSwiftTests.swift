@@ -31,6 +31,11 @@ struct SpacemanSwiftTests {
         #expect(ComicService.parseImageURL(fromHTML: "<html></html>") == nil)
     }
 
+    @Test func parsesPageURLOfSoftRedirect() {
+        let html = #"<meta property="og:url" content="https://www.gocomics.com/calvinandhobbes/2026/12/10"/>"#
+        #expect(ComicService.parsePageURL(fromHTML: html)?.path == "/calvinandhobbes/2026/12/10")
+    }
+
     @Test func buildsPageURL() {
         var c = DateComponents(); c.year = 2024; c.month = 3; c.day = 7
         let date = Calendar.gregorian.date(from: c)!
